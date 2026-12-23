@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body { background: black; color: white; font-family: sans-serif; margin: 0; padding: 15px; }
+h1 { color: red; font-size: 35px; letter-spacing: 2px; }
+input { width: 100%; padding: 12px; border-radius: 8px; border: none; font-size: 16px; margin-bottom: 15px; }
+.movies { display: flex; gap: 10px; flex-wrap: wrap; }
+.movie { background: #222; padding: 10px; border-radius: 10px; width: 30%; text-align: center; }
+.movie img { width: 100%; height: 170px; object-fit: cover; border-radius: 8px; background: #444; }
+button { background: red; color: white; border: none; padding: 8px; border-radius: 5px; width: 100%; margin-top: 5px; }
+video { margin-top: 20px; border-radius: 10px; }
+</style>
+</head>
+<body>
+<h1>NAGIFLIX</h1>
+
+<input id="search" placeholder="🔍 Rechercher un film..." oninput="filtrer()">
+
+<div class="movies" id="liste">
+  <div class="movie">
+    <img src="https://upload.wikimedia.org/wikipedia/en/b/bc/Kirikou_et_la_sorci%C3%A8re.jpg">
+    <p>Kirikou</p>
+    <button onclick="playVideo('https://www.w3schools.com/html/mov_bbb.mp4')">Regarder</button>
+  </div>
+  <div class="movie">
+    <img src="https://upload.wikimedia.org/wikipedia/en/2/2e/Cinderella_2015_poster.jpg">
+    <p>Cendrillon</p>
+    <button onclick="playVideo('https://www.w3schools.com/html/movie.mp4')">Regarder</button>
+  </div>
+  <div class="movie">
+    <img src="https://upload.wikimedia.org/wikipedia/en/d/d6/Beauty_and_the_Beast_2017_poster.jpg">
+    <p>La Belle et la Bête</p>
+    <button onclick="playVideo('https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4')">Regarder</button>
+  </div>
+</div>
+
+<video id="player" width="100%" controls style="display:none;"></video>
+
+<script>
+function playVideo(url) {
+  let v = document.getElementById('player');
+  v.src = url;
+  v.style.display = 'block';
+  v.play();
+}
+function filtrer() {
+  let mot = document.getElementById('search').value.toLowerCase();
+  let films = document.querySelectorAll('.movie');
+  films.forEach(f => {
+    let titre = f.querySelector('p').innerText.toLowerCase();
+    f.style.display = titre.includes(mot) ? 'block' : 'none';
+  });
+}
+</script>
+</body>
+</html>
